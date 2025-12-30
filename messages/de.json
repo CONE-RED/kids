@@ -1,0 +1,244 @@
+{
+  "common": {
+    "continue": "Weiter",
+    "back": "Zurück",
+    "generate": "Geschichte Erstellen",
+    "download": "PDF Herunterladen",
+    "loading": "Laden...",
+    "error": "Etwas ist schief gelaufen",
+    "tryAgain": "Erneut Versuchen",
+    "createAnother": "Weitere Geschichte Erstellen",
+    "home": "Startseite"
+  },
+  "landing": {
+    "title": "StoryForge AI",
+    "subtitle": "Erschaffe magische, personalisierte Geschichten für dein Kind",
+    "description": "Erstelle einzigartige, illustrierte Kinderbücher mit eingebetteten Lebenslektionen. Angetrieben von KI, mit Liebe gemacht.",
+    "cta": "Jetzt Starten",
+    "features": {
+      "personalized": {
+        "title": "Personalisiert",
+        "description": "Dein Kind wird zum Helden der Geschichte"
+      },
+      "illustrated": {
+        "title": "Illustriert",
+        "description": "Wunderschöne, konsistente Charakterkunst"
+      },
+      "educational": {
+        "title": "Lehrreich",
+        "description": "Lebenslektionen verpackt in lustigen Abenteuern"
+      }
+    }
+  },
+  "setup": {
+    "title": "Richte Deinen Zauberstab Ein",
+    "subtitle": "Hol dir deinen kostenlosen Gemini API-Schlüssel in 2 Minuten",
+    "step1": {
+      "title": "Gehe zu Google AI Studio",
+      "description": "Klicke auf den Link, um Google AI Studio zu öffnen"
+    },
+    "step2": {
+      "title": "Mit Google anmelden",
+      "description": "Verwende ein beliebiges Google-Konto"
+    },
+    "step3": {
+      "title": "Klicke auf \"API Key holen\"",
+      "description": "Finde es in der linken Seitenleiste"
+    },
+    "step4": {
+      "title": "API Key Erstellen",
+      "description": "Klicke auf den Button, um deinen Schlüssel zu erstellen"
+    },
+    "step5": {
+      "title": "Kopiere Deinen Schlüssel",
+      "description": "Er beginnt mit \"AIza...\""
+    },
+    "inputLabel": "Füge deinen API-Schlüssel hier ein",
+    "inputPlaceholder": "AIza...",
+    "validateButton": "Schlüssel Validieren",
+    "validating": "Validiere...",
+    "connected": "Verbunden!",
+    "invalid": "Ungültiger API-Schlüssel. Bitte überprüfen und erneut versuchen.",
+    "changeKey": "Schlüssel Ändern",
+    "costEstimate": "Geschätzte Kosten: ~0,50-0,80€ pro Geschichte",
+    "freeInfo": "Google bietet ein kostenloses Kontingent für ~50 Geschichten pro Tag",
+    "safetyInfo": "Dein Schlüssel bleibt auf deinem Gerät. Wir speichern ihn niemals auf unseren Servern."
+  },
+  "create": {
+    "personalization": {
+      "title": "Erzähl Uns Von Deinem Kind",
+      "subtitle": "Erstelle eine Geschichte nur für sie",
+      "childName": "Name des Kindes",
+      "childNamePlaceholder": "Namen eingeben...",
+      "childAge": "Alter des Kindes",
+      "parentName": "Dein Name (optional)",
+      "parentNamePlaceholder": "Für die Widmungsseite",
+      "ageYears": "Jahre alt",
+      "childAppearance": "Beschreibe Dein Kind (optional)",
+      "childAppearancePlaceholder": "Z.B.: lockiges braunes Haar, große grüne Augen, trägt gerne Dinosaurier-T-Shirts, Sommersprossen auf der Nase...",
+      "childAppearanceTip": "Hilf uns, den Charakter wie dein Kind aussehen zu lassen!"
+    },
+    "style": {
+      "title": "Wähle Deinen Kunststil",
+      "subtitle": "Wähle den perfekten Look für deine Geschichte"
+    },
+    "topic": {
+      "title": "Wähle Ein Thema",
+      "subtitle": "Wähle ein Abenteuer oder erstelle dein eigenes",
+      "customTopic": "Eigenes Erstellen",
+      "customPlaceholder": "Beschreibe deine Geschichte-Idee..."
+    }
+  },
+  "topics": {
+    "vegetables": {
+      "name": "Die Gemüse-Rebellion",
+      "description": "Wenn Gemüse Respekt in der Küche fordert...",
+      "lesson": "Gesunde Ernährung"
+    },
+    "dragon": {
+      "name": "Der Schlechte Tag Meines Hausdrachen",
+      "description": "Auch magische Wesen haben schwere Tage",
+      "lesson": "Emotionen bewältigen"
+    },
+    "homework": {
+      "name": "Das Hausaufgaben-Fressende Monster",
+      "description": "Eine Kreatur, die Hausaufgaben verschlingt",
+      "lesson": "Verantwortung"
+    },
+    "grandma": {
+      "name": "Omas Magische Kräfte",
+      "description": "Die Magie der Großeltern entdecken",
+      "lesson": "Ältere respektieren"
+    },
+    "gravity": {
+      "name": "Der Tag, An Dem Die Schwerkraft Streikte",
+      "description": "Was passiert, wenn Dinge nicht mehr fallen?",
+      "lesson": "Problemlösung"
+    },
+    "robot": {
+      "name": "Roboters Erster Schultag",
+      "description": "Ein mechanischer Freund lernt über Freundschaft",
+      "lesson": "Freunde finden"
+    },
+    "tooth": {
+      "name": "Der Nebenjob Der Zahnfee",
+      "description": "Was macht sie mit all den Zähnen?",
+      "lesson": "Grundlagen des Geldes"
+    },
+    "pirates": {
+      "name": "Piraten, Die Nicht Schwimmen Konnten",
+      "description": "Seefahrer mit einem ungewöhnlichen Problem",
+      "lesson": "Ängste überwinden"
+    },
+    "superhero": {
+      "name": "Der Gelangweilte Superheld",
+      "description": "Wenn die Welt retten... langweilig wird",
+      "lesson": "Sinn finden"
+    },
+    "teddy": {
+      "name": "Der Zeitreisende Teddybär",
+      "description": "Abenteuer durch die Geschichte mit einem flauschigen Freund",
+      "lesson": "Die Gegenwart schätzen"
+    }
+  },
+  "styles": {
+    "cartoon": {
+      "name": "Verspielte Cartoons",
+      "description": "Bunt, verspielt und voller Charakter"
+    },
+    "clay": {
+      "name": "Knetwelt",
+      "description": "Weich, strukturiert wie Knetfiguren"
+    },
+    "watercolor": {
+      "name": "Aquarell-Traum",
+      "description": "Sanfte, fließende Farben wie ein Gemälde"
+    },
+    "disney": {
+      "name": "Disney-Magie",
+      "description": "Klassischer animierter Märchenstil"
+    },
+    "pixel": {
+      "name": "Pixel-Abenteuer",
+      "description": "Retro-Videospiel-Ästhetik"
+    },
+    "comic": {
+      "name": "Comic-Buch",
+      "description": "Kräftige Linien und dynamische Action"
+    },
+    "ghibli": {
+      "name": "Studio Ghibli",
+      "description": "Sanfter Anime mit magischer Atmosphäre"
+    },
+    "minimal": {
+      "name": "Minimalistisch",
+      "description": "Einfache, klare, moderne Illustrationen"
+    }
+  },
+  "loading": {
+    "title": "Deine Geschichte Wird Erstellt",
+    "storyWriting": [
+      "Zwerge schärfen ihre Federn...",
+      "Der Geschichtenzauberer braut Fantasie...",
+      "Fange entlaufene Handlungshasen...",
+      "Streue Zauberstaub auf die Seiten...",
+      "Bringe Wörtern das Tanzen bei..."
+    ],
+    "characterDesign": [
+      "Erzähle Elfen von {childName}...",
+      "Mische die perfekten Farben...",
+      "Zeichne magische Baupläne...",
+      "Befrage die Kunstfeen..."
+    ],
+    "imageGeneration": [
+      "Seite {current} von {total}: Drachen posieren für Porträts...",
+      "Seite {current} von {total}: Male mit Regenbogenpinseln...",
+      "Seite {current} von {total}: Füge Glitzer und Wunder hinzu..."
+    ],
+    "assembly": [
+      "Binde die magischen Seiten zusammen...",
+      "Füge die letzten Details hinzu...",
+      "Deine Geschichte ist fast fertig!"
+    ]
+  },
+  "viewer": {
+    "theEnd": "Ende",
+    "dedication": "Für {childName}, mit Liebe von {parentName}",
+    "dedicationNoParent": "Eine besondere Geschichte für {childName}",
+    "pageOf": "Seite {current} von {total}",
+    "downloadPdf": "PDF Herunterladen",
+    "downloading": "PDF wird vorbereitet...",
+    "shareStory": "Geschichte Teilen"
+  },
+  "admin": {
+    "title": "Geschichten-Galerie",
+    "totalStories": "Geschichten Gesamt",
+    "filter": "Filtern",
+    "filterByLanguage": "Nach Sprache",
+    "filterByDate": "Nach Datum",
+    "filterByTopic": "Nach Thema",
+    "all": "Alle",
+    "today": "Heute",
+    "thisWeek": "Diese Woche",
+    "thisMonth": "Diesen Monat",
+    "sortNewest": "Neueste Zuerst",
+    "sortOldest": "Älteste Zuerst",
+    "viewStory": "Ansehen",
+    "noStories": "Keine Geschichten gefunden",
+    "stats": {
+      "english": "Englisch",
+      "ukrainian": "Ukrainisch",
+      "popularTopic": "Beliebtestes Thema"
+    }
+  },
+  "footer": {
+    "credit": "von Dima Levin",
+    "linkedin": "linkedin.com/in/leeevind"
+  },
+  "errors": {
+    "apiKeyRequired": "Bitte richte zuerst deinen API-Schlüssel ein",
+    "generationFailed": "Geschichte-Erstellung fehlgeschlagen. Bitte erneut versuchen.",
+    "networkError": "Netzwerkfehler. Bitte überprüfe deine Verbindung.",
+    "invalidInput": "Bitte überprüfe deine Eingabe und versuche es erneut."
+  }
+}
