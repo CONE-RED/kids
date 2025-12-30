@@ -35,7 +35,9 @@ export default function PersonalizationPage(): React.ReactElement {
     }
   };
 
-  const ageOptions = Array.from({ length: 14 }, (_, i) => i + 2);
+  // Ages 2-18 for kids, plus special 21+ option
+  const ageOptions = Array.from({ length: 17 }, (_, i) => i + 2); // 2-18
+  const adultAge = 21; // Special "adult" option
 
   return (
     <div className="container mx-auto px-4 py-12">
@@ -76,6 +78,9 @@ export default function PersonalizationPage(): React.ReactElement {
                   {age} {t("ageYears")}
                 </option>
               ))}
+              <option value={adultAge} className="font-medium">
+                {t("adultOption")}
+              </option>
             </select>
           </div>
 

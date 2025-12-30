@@ -82,11 +82,14 @@
       "ageYears": "Jahre alt",
       "childAppearance": "Beschreibe Dein Kind (optional)",
       "childAppearancePlaceholder": "Z.B.: lockiges braunes Haar, große grüne Augen, trägt gerne Dinosaurier-T-Shirts, Sommersprossen auf der Nase...",
-      "childAppearanceTip": "Hilf uns, den Charakter wie dein Kind aussehen zu lassen!"
+      "childAppearanceTip": "Hilf uns, den Charakter wie dein Kind aussehen zu lassen!",
+      "adultOption": "21+ (Ich bin jetzt ein großes Kind)"
     },
     "style": {
       "title": "Wähle Deinen Kunststil",
-      "subtitle": "Wähle den perfekten Look für deine Geschichte"
+      "subtitle": "Wähle den perfekten Look für deine Geschichte",
+      "surpriseMe": "Überrasch mich!",
+      "generating": "Zaubere Magie..."
     },
     "topic": {
       "title": "Wähle Ein Thema",

@@ -82,11 +82,14 @@
       "ageYears": "years old",
       "childAppearance": "Describe Your Child (optional)",
       "childAppearancePlaceholder": "E.g., curly brown hair, big green eyes, loves wearing dinosaur t-shirts, freckles on nose...",
-      "childAppearanceTip": "Help us make the story character look just like your child!"
+      "childAppearanceTip": "Help us make the story character look just like your child!",
+      "adultOption": "21+ (I'm a big kid now)"
     },
     "style": {
       "title": "Choose Your Art Style",
-      "subtitle": "Pick the perfect look for your story"
+      "subtitle": "Pick the perfect look for your story",
+      "surpriseMe": "Surprise Me!",
+      "generating": "Creating magic..."
     },
     "topic": {
       "title": "Pick a Story Topic",

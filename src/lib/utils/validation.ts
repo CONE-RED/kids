@@ -8,7 +8,7 @@ export const personalizationSchema = z.object({
   childAge: z
     .number()
     .min(2, "Age must be at least 2")
-    .max(15, "Age must be 15 or less"),
+    .max(99, "Age must be valid"),
   parentName: z.string().max(30).optional(),
 });
 
@@ -21,7 +21,7 @@ export const apiKeySchema = z.object({
 
 export const storyGenerationSchema = z.object({
   childName: z.string().min(1).max(30),
-  childAge: z.number().min(2).max(15),
+  childAge: z.number().min(2).max(99),
   parentName: z.string().optional(),
   topic: z.string().min(1),
   artStyle: z.string().min(1),

@@ -12,7 +12,7 @@ import path from "path";
 
 const schema = z.object({
   childName: z.string().min(1).max(30),
-  childAge: z.number().min(2).max(15),
+  childAge: z.number().min(2).max(99),
   parentName: z.string().optional(),
   childAppearance: z.string().max(200).optional(),
   topic: z.string().min(1),

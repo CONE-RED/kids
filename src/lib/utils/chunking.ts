@@ -25,14 +25,31 @@ export interface ParsedStory {
 }
 
 export function parseStoryResponse(response: string): ParsedStory {
+  // Clean up markdown code blocks if present
+  let cleanedResponse = response.trim();
+
+  // Remove markdown code fences
+  if (cleanedResponse.startsWith("```json")) {
+    cleanedResponse = cleanedResponse.slice(7);
+  } else if (cleanedResponse.startsWith("```")) {
+    cleanedResponse = cleanedResponse.slice(3);
+  }
+  if (cleanedResponse.endsWith("```")) {
+    cleanedResponse = cleanedResponse.slice(0, -3);
+  }
+  cleanedResponse = cleanedResponse.trim();
+
   // Try to extract JSON from the response
-  const jsonMatch = response.match(/\{[\s\S]*\}/);
+  const jsonMatch = cleanedResponse.match(/\{[\s\S]*\}/);
   if (!jsonMatch) {
+    console.error("[Parser] No JSON found in response:", cleanedResponse.substring(0, 200));
     throw new Error("Could not parse story response - no JSON found");
   }
 
+  const jsonStr = jsonMatch[0];
+
   try {
-    const parsed = JSON.parse(jsonMatch[0]);
+    const parsed = JSON.parse(jsonStr);
 
     // Parse story world metadata
     const storyWorld: StoryWorld = {
@@ -64,8 +81,13 @@ export function parseStoryResponse(response: string): ParsedStory {
       lesson: parsed.lesson || "",
       summaryTags: parsed.summaryTags || "",
     };
-  } catch {
-    throw new Error("Could not parse story response - invalid JSON");
+  } catch (error) {
+    // Log more details about the parsing failure
+    const errorMsg = error instanceof Error ? error.message : "Unknown error";
+    console.error("[Parser] JSON parse error:", errorMsg);
+    console.error("[Parser] JSON string start:", jsonStr.substring(0, 200));
+    console.error("[Parser] JSON string end:", jsonStr.substring(jsonStr.length - 200));
+    throw new Error(`Could not parse story response - invalid JSON: ${errorMsg}`);
   }
 }
 

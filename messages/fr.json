@@ -82,11 +82,14 @@
       "ageYears": "ans",
       "childAppearance": "Décrivez Votre Enfant (optionnel)",
       "childAppearancePlaceholder": "Ex : cheveux bouclés bruns, grands yeux verts, adore porter des t-shirts dinosaures, taches de rousseur sur le nez...",
-      "childAppearanceTip": "Aidez-nous à faire ressembler le personnage à votre enfant !"
+      "childAppearanceTip": "Aidez-nous à faire ressembler le personnage à votre enfant !",
+      "adultOption": "21+ (Je suis un grand enfant maintenant)"
     },
     "style": {
       "title": "Choisissez Votre Style Artistique",
-      "subtitle": "Choisissez le look parfait pour votre histoire"
+      "subtitle": "Choisissez le look parfait pour votre histoire",
+      "surpriseMe": "Surprenez-moi !",
+      "generating": "Création de magie..."
     },
     "topic": {
       "title": "Choisissez un Sujet",
