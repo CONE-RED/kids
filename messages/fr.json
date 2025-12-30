@@ -60,6 +60,12 @@
     "connected": "Connecté !",
     "invalid": "Clé API invalide. Veuillez vérifier et réessayer.",
     "changeKey": "Changer la Clé",
+    "keyWorking": "Votre Clé Fonctionne !",
+    "keyWorkingDesc": "L'Oracle a parlé — votre connexion magique est établie",
+    "oracleTitle": "L'Oracle Parle",
+    "consultingOracle": "Consultation de l'Oracle...",
+    "newProphecy": "Demander une autre prophétie",
+    "startCreating": "Commencer à Créer des Histoires",
     "costEstimate": "Coût estimé : ~0,50-0,80€ par histoire",
     "freeInfo": "Google offre un niveau gratuit pour ~50 histoires par jour",
     "safetyInfo": "Votre clé reste sur votre appareil. Nous ne la stockons jamais sur nos serveurs."

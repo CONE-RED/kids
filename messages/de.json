@@ -60,6 +60,12 @@
     "connected": "Verbunden!",
     "invalid": "Ungültiger API-Schlüssel. Bitte überprüfen und erneut versuchen.",
     "changeKey": "Schlüssel Ändern",
+    "keyWorking": "Dein Schlüssel Funktioniert!",
+    "keyWorkingDesc": "Das Orakel hat gesprochen — deine magische Verbindung steht",
+    "oracleTitle": "Das Orakel Spricht",
+    "consultingOracle": "Befrage das Orakel...",
+    "newProphecy": "Eine neue Prophezeiung erbitten",
+    "startCreating": "Geschichten Erstellen",
     "costEstimate": "Geschätzte Kosten: ~0,50-0,80€ pro Geschichte",
     "freeInfo": "Google bietet ein kostenloses Kontingent für ~50 Geschichten pro Tag",
     "safetyInfo": "Dein Schlüssel bleibt auf deinem Gerät. Wir speichern ihn niemals auf unseren Servern."

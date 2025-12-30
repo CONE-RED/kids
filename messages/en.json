@@ -60,6 +60,12 @@
     "connected": "Connected!",
     "invalid": "Invalid API key. Please check and try again.",
     "changeKey": "Change Key",
+    "keyWorking": "Your Key is Working!",
+    "keyWorkingDesc": "The Oracle has spoken — your magical connection is established",
+    "oracleTitle": "The Oracle Speaks",
+    "consultingOracle": "Consulting the Oracle...",
+    "newProphecy": "Ask for another prophecy",
+    "startCreating": "Start Creating Stories",
     "costEstimate": "Estimated cost: ~$0.50-0.80 per story",
     "freeInfo": "Google provides a free tier for ~50 stories per day",
     "safetyInfo": "Your key stays on your device. We never store it on our servers."

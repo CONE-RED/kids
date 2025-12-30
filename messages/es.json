@@ -60,6 +60,12 @@
     "connected": "¡Conectado!",
     "invalid": "Clave API inválida. Por favor verifica e intenta de nuevo.",
     "changeKey": "Cambiar Clave",
+    "keyWorking": "¡Tu Clave Funciona!",
+    "keyWorkingDesc": "El Oráculo ha hablado — tu conexión mágica está establecida",
+    "oracleTitle": "El Oráculo Habla",
+    "consultingOracle": "Consultando al Oráculo...",
+    "newProphecy": "Pedir otra profecía",
+    "startCreating": "Empezar a Crear Historias",
     "costEstimate": "Costo estimado: ~$0.50-0.80 por historia",
     "freeInfo": "Google ofrece un nivel gratuito para ~50 historias por día",
     "safetyInfo": "Tu clave permanece en tu dispositivo. Nunca la almacenamos en nuestros servidores."
