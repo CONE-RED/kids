@@ -23,17 +23,19 @@ We believe that:
 
 ### 🎨 Personalized Stories
 - Your child's name woven throughout the narrative
-- Age-appropriate vocabulary and themes
+- Age-appropriate vocabulary and themes (ages 2-18, plus a fun 21+ mode!)
 - Choose from fun topics like "The Day Gravity Went on Strike" or "My Pet Dragon's Bad Day"
+- **Surprise Me!** button for AI-generated unique styles and topics
 
 ### 🖼️ AI-Generated Illustrations
 - Beautiful, consistent character art throughout the story
 - Multiple art styles: Disney Magic, Studio Ghibli, Watercolor Dreams, and more!
 - Character consistency powered by Gemini 2.5 Flash Image
 
-### 🌍 Bilingual Support
-- English and Ukrainian (more languages coming!)
-- Perfect for multicultural families
+### 🌍 6 Languages Supported
+- English, Ukrainian, Spanish, German, French, Russian
+- Perfect for multicultural families worldwide
+- Full localization including story generation
 
 ### 📖 Print-Ready PDF
 - Download as a beautiful 10×8" picture book
@@ -74,15 +76,19 @@ Open [http://localhost:3000](http://localhost:3000) and start creating stories!
 
 1. **Get Your Magic Wand** 🪄
    - Grab a free Gemini API key (takes 2 minutes!)
+   - The Oracle will greet you with a mythological prophecy!
 
 2. **Tell Us About Your Hero** 👧👦
-   - Name, age, and optionally who's giving this gift
+   - Name, age (2-18, or 21+ for "big kids"), and optionally who's giving this gift
+   - Describe your child's appearance for personalized illustrations
 
-3. **Pick an Adventure** 🗺️
-   - Choose from topics with sneaky life lessons built-in
-
-4. **Choose Your Art Style** 🎨
+3. **Choose Your Art Style** 🎨
    - From whimsical cartoon to elegant watercolor
+   - Or hit **Surprise Me!** for AI-generated unique styles
+
+4. **Pick an Adventure** 🗺️
+   - Choose from topics with sneaky life lessons built-in
+   - Or hit **Surprise Me!** for creative AI-suggested topics
 
 5. **Watch the Magic Happen** ✨
    - AI writes a unique story with 10 illustrated pages
@@ -96,7 +102,7 @@ Open [http://localhost:3000](http://localhost:3000) and start creating stories!
 - **AI**: Google Gemini 2.5 Flash (text) + Gemini 2.5 Flash Image (illustrations)
 - **Styling**: Tailwind CSS + shadcn/ui
 - **Database**: SQLite + Drizzle ORM
-- **i18n**: next-intl (EN/UK)
+- **i18n**: next-intl (EN/UK/ES/DE/FR/RU)
 - **PDF**: jsPDF
 - **State**: Zustand
 
@@ -114,7 +120,7 @@ storyforge-ai/
 │   └── i18n/            # Internationalization
 ├── config/
 │   └── prompts.ts       # Story & image prompts
-├── messages/            # Translations (en.json, uk.json)
+├── messages/            # Translations (en, uk, es, de, fr, ru)
 └── public/generated/    # Generated story images
 ```
 
@@ -130,6 +136,7 @@ storyforge-ai/
 | 💥 Comic Book | Bold lines, dynamic action |
 | 👾 Pixel Adventure | Retro video game aesthetics |
 | ✏️ Minimalist | Clean and modern |
+| 🎲 **Surprise Me!** | AI generates unique creative styles |
 
 ## 🌟 Story Topics & Lessons
 
@@ -143,6 +150,9 @@ Each topic comes with a sneaky life lesson:
 - 🤖 **Robot's First Day at School** → Making friends
 - 🧚 **The Tooth Fairy's Side Job** → Money basics
 - 🏴‍☠️ **Pirates Who Couldn't Swim** → Facing fears
+- 🦸 **The Bored Superhero** → Finding purpose
+- 🧸 **Time-Traveling Teddy Bear** → Appreciating the present
+- 🎲 **Surprise Me!** → AI generates unique creative topics
 
 ## 💰 Cost
 
@@ -161,11 +171,11 @@ We'd love your help making StoryForge even more magical!
 5. Open a Pull Request
 
 ### Ideas We'd Love Help With
-- 🌍 More language translations
 - 📖 New story topics
 - 🎨 Custom art style presets
 - 📱 Mobile app version
 - 🔊 Text-to-speech narration
+- 🌍 More language translations (we have 6, want more!)
 
 ## 📜 License
 
