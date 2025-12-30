@@ -49,7 +49,17 @@ export const STORY_TOPICS: Topic[] = [
   },
 ];
 
-export function getTopicLesson(topicId: string, locale: "en" | "uk"): string {
+type SupportedLocale = "en" | "uk" | "es" | "de" | "fr" | "ru";
+
+export function getTopicLesson(topicId: string, locale: SupportedLocale): string {
   const topic = STORY_TOPICS.find((t) => t.id === topicId);
-  return topic?.lesson[locale] ?? "";
+  if (!topic) return "";
+
+  // For en and uk, use the translations we have
+  if (locale === "en" || locale === "uk") {
+    return topic.lesson[locale];
+  }
+
+  // For other languages, fall back to English (the AI will translate in context)
+  return topic.lesson.en;
 }

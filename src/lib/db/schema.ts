@@ -8,7 +8,7 @@ export const stories = sqliteTable(
     createdAt: integer("created_at", { mode: "timestamp" })
       .notNull()
       .$defaultFn(() => new Date()),
-    language: text("language", { enum: ["en", "uk"] }).notNull(),
+    language: text("language", { enum: ["en", "uk", "es", "de", "fr", "ru"] }).notNull(),
     childName: text("child_name").notNull(),
     childAge: integer("child_age").notNull(),
     parentName: text("parent_name"),

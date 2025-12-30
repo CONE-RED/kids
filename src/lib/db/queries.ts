@@ -38,7 +38,7 @@ export async function getUniquenessTagsByTopic(topic: string): Promise<string[]>
 }
 
 export interface StoryFilters {
-  language?: "en" | "uk";
+  language?: "en" | "uk" | "es" | "de" | "fr" | "ru";
   topic?: string;
   dateFrom?: Date;
 }

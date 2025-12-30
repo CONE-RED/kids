@@ -17,7 +17,7 @@ const schema = z.object({
   childAppearance: z.string().max(200).optional(),
   topic: z.string().min(1),
   artStyle: z.string().min(1),
-  locale: z.enum(["en", "uk"]),
+  locale: z.enum(["en", "uk", "es", "de", "fr", "ru"]),
   apiKey: z.string().min(1),
 });
 
@@ -29,7 +29,13 @@ export async function POST(request: Request): Promise<NextResponse> {
     const result = schema.safeParse(body);
 
     if (!result.success) {
-      return NextResponse.json({ error: "Invalid request data" }, { status: 400 });
+      const issues = result.error.issues.map(i => `${i.path.join('.')}: ${i.message}`).join(', ');
+      console.error("[Story] Validation failed:", issues);
+      return NextResponse.json({
+        error: "Invalid request data",
+        errorCode: "VALIDATION_ERROR",
+        details: issues,
+      }, { status: 400 });
     }
 
     const { childName, childAge, parentName, childAppearance, topic, artStyle, locale, apiKey } = result.data;
@@ -209,8 +215,42 @@ export async function POST(request: Request): Promise<NextResponse> {
     });
   } catch (error) {
     console.error("Story generation failed:", error);
+
+    // Extract detailed error info
+    let errorMessage = "Story generation failed. Please try again.";
+    let errorCode = "UNKNOWN_ERROR";
+    let errorDetails = "";
+
+    if (error instanceof Error) {
+      errorDetails = error.message;
+
+      // Categorize errors for better user feedback
+      if (error.message.includes("429") || error.message.includes("rate") || error.message.includes("quota")) {
+        errorCode = "RATE_LIMIT";
+        errorMessage = "API rate limit reached. Please wait a few minutes and try again.";
+      } else if (error.message.includes("401") || error.message.includes("403") || error.message.includes("API key")) {
+        errorCode = "AUTH_ERROR";
+        errorMessage = "API key error. Please check your key is valid and has permissions.";
+      } else if (error.message.includes("timeout") || error.message.includes("ETIMEDOUT")) {
+        errorCode = "TIMEOUT";
+        errorMessage = "Generation took too long. Please try again.";
+      } else if (error.message.includes("JSON") || error.message.includes("parse")) {
+        errorCode = "PARSE_ERROR";
+        errorMessage = "Failed to parse AI response. Please try again.";
+      } else if (error.message.includes("safety") || error.message.includes("blocked")) {
+        errorCode = "SAFETY_BLOCK";
+        errorMessage = "Content was blocked by safety filters. Try different topic or wording.";
+      }
+    }
+
+    console.error(`[Story] Error code: ${errorCode}, Details: ${errorDetails}`);
+
     return NextResponse.json(
-      { error: "Story generation failed. Please try again." },
+      {
+        error: errorMessage,
+        errorCode,
+        details: process.env.NODE_ENV === "development" ? errorDetails : undefined,
+      },
       { status: 500 }
     );
   }

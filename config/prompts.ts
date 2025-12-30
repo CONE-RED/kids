@@ -284,11 +284,37 @@ export const ART_STYLE_DESCRIPTIONS: Record<string, string> = {
   minimal: "Clean, simple shapes with limited color palette, modern and elegant illustration style",
 };
 
+type SupportedLocale = "en" | "uk" | "es" | "de" | "fr" | "ru";
+
+const LANGUAGE_NAMES: Record<SupportedLocale, string> = {
+  en: "English",
+  uk: "Ukrainian",
+  es: "Spanish",
+  de: "German",
+  fr: "French",
+  ru: "Russian",
+};
+
 export function getPrompt(
   type: keyof typeof PROMPTS,
-  locale: "en" | "uk"
+  locale: SupportedLocale
 ): string {
-  return PROMPTS[type][locale];
+  // For languages we have native prompts, use them
+  if (locale === "en" || locale === "uk") {
+    return PROMPTS[type][locale];
+  }
+
+  // For other languages, use English prompt but add language instruction
+  const basePrompt = PROMPTS[type].en;
+  const languageName = LANGUAGE_NAMES[locale];
+
+  // Add language instruction for story generation
+  if (type === "story") {
+    return basePrompt + `\n\nIMPORTANT: Write ALL story text (title, scenes, lesson) in ${languageName}. The story should be completely in ${languageName}, natural and grammatically correct. Only the character appearance descriptions and scene descriptions (for the AI illustrator) should remain in English.`;
+  }
+
+  // For image prompts, keep in English (they're for the AI)
+  return basePrompt;
 }
 
 export function getArtStyleDescription(styleId: string): string {
