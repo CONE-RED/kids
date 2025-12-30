@@ -98,10 +98,10 @@ export default function SetupPage(): React.ReactElement {
           <h1 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
             {t("title")}
           </h1>
-          <p className="text-gray-600">{t("subtitle")}</p>
+          <p className="text-gray-600 dark:text-gray-400">{t("subtitle")}</p>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-xl p-8 mb-8">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl p-8 mb-8 border border-transparent dark:border-slate-800">
           <div className="space-y-6">
             <Step number={1} title={t("step1.title")} description={t("step1.description")}>
               <a
@@ -121,8 +121,8 @@ export default function SetupPage(): React.ReactElement {
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-xl p-8">
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl p-8 border border-transparent dark:border-slate-800">
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
             {t("inputLabel")}
           </label>
           <input
@@ -130,7 +130,7 @@ export default function SetupPage(): React.ReactElement {
             value={inputKey}
             onChange={(e) => setInputKey(e.target.value)}
             placeholder={t("inputPlaceholder")}
-            className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent mb-4"
+            className="w-full px-4 py-3 border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent mb-4"
           />
 
           {error && <p className="text-red-500 text-sm mb-4">{error}</p>}
@@ -143,7 +143,7 @@ export default function SetupPage(): React.ReactElement {
             {isValidating ? t("validating") : t("validateButton")}
           </button>
 
-          <div className="mt-6 p-4 bg-gray-50 rounded-xl text-sm text-gray-600 space-y-2">
+          <div className="mt-6 p-4 bg-gray-50 dark:bg-slate-800/50 rounded-xl text-sm text-gray-600 dark:text-gray-400 space-y-2">
             <p>💰 {t("costEstimate")}</p>
             <p>🎁 {t("freeInfo")}</p>
             <p>🔒 {t("safetyInfo")}</p>
@@ -167,12 +167,12 @@ function Step({
 }): React.ReactElement {
   return (
     <div className="flex gap-4">
-      <div className="flex-shrink-0 w-8 h-8 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center font-bold">
+      <div className="flex-shrink-0 w-8 h-8 bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 rounded-full flex items-center justify-center font-bold">
         {number}
       </div>
       <div className="flex-1">
-        <h3 className="font-semibold text-gray-800">{title}</h3>
-        <p className="text-gray-600 text-sm mb-2">{description}</p>
+        <h3 className="font-semibold text-gray-800 dark:text-gray-100">{title}</h3>
+        <p className="text-gray-600 dark:text-gray-400 text-sm mb-2">{description}</p>
         {children}
       </div>
     </div>

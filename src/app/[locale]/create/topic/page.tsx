@@ -40,7 +40,7 @@ export default function TopicSelectionPage(): React.ReactElement {
           <h1 className="text-3xl font-bold mb-2 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
             {t("title")}
           </h1>
-          <p className="text-gray-600">{t("subtitle")}</p>
+          <p className="text-gray-600 dark:text-gray-400">{t("subtitle")}</p>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-6">
@@ -48,20 +48,19 @@ export default function TopicSelectionPage(): React.ReactElement {
             <button
               key={topicItem.id}
               onClick={() => handleTopicSelect(topicItem.id)}
-              className={`relative p-4 rounded-2xl border-2 text-left transition-all ${
-                topic === topicItem.id && !isCustomTopic
-                  ? "border-purple-500 bg-purple-50 shadow-lg"
-                  : "border-gray-200 bg-white hover:border-purple-300"
-              }`}
+              className={`relative p-4 rounded-2xl border-2 text-left transition-all ${topic === topicItem.id && !isCustomTopic
+                  ? "border-purple-500 bg-purple-50 dark:bg-purple-900/20 shadow-lg"
+                  : "border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-purple-300 dark:hover:border-purple-800"
+                }`}
             >
               <div className="text-3xl mb-2">{getTopicEmoji(topicItem.id)}</div>
-              <h3 className="font-semibold text-sm text-gray-800">
+              <h3 className="font-semibold text-sm text-gray-800 dark:text-gray-100">
                 {tTopics(`${topicItem.id}.name`)}
               </h3>
-              <p className="text-xs text-gray-500 mt-1 line-clamp-2">
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 line-clamp-2">
                 {tTopics(`${topicItem.id}.description`)}
               </p>
-              <div className="mt-2 inline-block px-2 py-1 bg-purple-100 text-purple-700 text-xs rounded-full">
+              <div className="mt-2 inline-block px-2 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-xs rounded-full">
                 {tTopics(`${topicItem.id}.lesson`)}
               </div>
               {topic === topicItem.id && !isCustomTopic && (
@@ -74,28 +73,27 @@ export default function TopicSelectionPage(): React.ReactElement {
 
           <button
             onClick={handleCustomClick}
-            className={`relative p-4 rounded-2xl border-2 border-dashed text-left transition-all ${
-              showCustomInput
-                ? "border-purple-500 bg-purple-50"
-                : "border-gray-300 bg-gray-50 hover:border-purple-300"
-            }`}
+            className={`relative p-4 rounded-2xl border-2 border-dashed text-left transition-all ${showCustomInput
+                ? "border-purple-500 bg-purple-50 dark:bg-purple-900/20"
+                : "border-gray-300 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/50 hover:border-purple-300 dark:hover:border-purple-800"
+              }`}
           >
             <div className="text-3xl mb-2">✨</div>
-            <h3 className="font-semibold text-sm text-gray-800">{t("customTopic")}</h3>
-            <p className="text-xs text-gray-500 mt-1">Create your own unique adventure</p>
+            <h3 className="font-semibold text-sm text-gray-800 dark:text-gray-100">{t("customTopic")}</h3>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Create your own unique adventure</p>
           </button>
         </div>
 
         {showCustomInput && (
-          <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-lg p-6 mb-6 border border-transparent dark:border-slate-800">
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
               {t("customTopic")}
             </label>
             <textarea
               value={customTopic}
               onChange={(e) => setCustomTopic(e.target.value)}
               placeholder={t("customPlaceholder")}
-              className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none"
+              className="w-full px-4 py-3 border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none"
               rows={3}
               maxLength={200}
             />
@@ -105,7 +103,7 @@ export default function TopicSelectionPage(): React.ReactElement {
         <div className="flex gap-4 justify-center">
           <button
             onClick={() => router.push("/create/style")}
-            className="px-6 py-3 border border-gray-300 text-gray-700 font-semibold rounded-xl hover:bg-gray-50 transition-all"
+            className="px-6 py-3 border border-gray-300 dark:border-slate-700 text-gray-700 dark:text-gray-300 font-semibold rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800 transition-all"
           >
             ← {tCommon("back")}
           </button>

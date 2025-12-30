@@ -23,11 +23,11 @@ export default async function LandingPage({ params }: Props) {
           {t("title")}
         </h1>
 
-        <p className="text-xl md:text-2xl text-gray-700 mb-4 font-medium">
+        <p className="text-xl md:text-2xl text-gray-700 dark:text-gray-200 mb-4 font-medium">
           {t("subtitle")}
         </p>
 
-        <p className="text-lg text-gray-500 mb-10 max-w-2xl mx-auto leading-relaxed">
+        <p className="text-lg text-gray-500 dark:text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed">
           {t("description")}
         </p>
 
@@ -67,7 +67,7 @@ export default async function LandingPage({ params }: Props) {
         </div>
 
         {/* Trust badge */}
-        <div className="mt-16 text-sm text-gray-400">
+        <div className="mt-16 text-sm text-gray-400 dark:text-gray-500">
           <span className="inline-flex items-center gap-2">
             <span className="text-green-500">●</span>
             Powered by Cone Red AI
@@ -90,16 +90,16 @@ function FeatureCard({
   accent: "purple" | "pink" | "orange";
 }): React.ReactElement {
   const accentColors = {
-    purple: "from-purple-500/20 to-purple-500/5 border-purple-200 hover:border-purple-300",
-    pink: "from-pink-500/20 to-pink-500/5 border-pink-200 hover:border-pink-300",
-    orange: "from-orange-500/20 to-orange-500/5 border-orange-200 hover:border-orange-300",
+    purple: "from-purple-500/20 to-purple-500/5 dark:from-purple-900/40 dark:to-purple-900/20 border-purple-200 dark:border-purple-800 hover:border-purple-300 dark:hover:border-purple-700",
+    pink: "from-pink-500/20 to-pink-500/5 dark:from-pink-900/40 dark:to-pink-900/20 border-pink-200 dark:border-pink-800 hover:border-pink-300 dark:hover:border-pink-700",
+    orange: "from-orange-500/20 to-orange-500/5 dark:from-orange-900/40 dark:to-orange-900/20 border-orange-200 dark:border-orange-800 hover:border-orange-300 dark:hover:border-orange-700",
   };
 
   return (
-    <div className={`relative bg-gradient-to-br ${accentColors[accent]} backdrop-blur-sm rounded-2xl p-8 shadow-lg border-2 transition-all duration-300 hover:shadow-xl hover:-translate-y-1`}>
+    <div className={`relative bg-white/50 dark:bg-slate-900/50 bg-gradient-to-br ${accentColors[accent]} backdrop-blur-sm rounded-2xl p-8 shadow-lg border-2 transition-all duration-300 hover:shadow-xl hover:-translate-y-1`}>
       <div className="text-5xl mb-4 transform hover:scale-110 transition-transform">{icon}</div>
-      <h3 className="text-xl font-bold mb-3 text-gray-800">{title}</h3>
-      <p className="text-gray-600 leading-relaxed">{description}</p>
+      <h3 className="text-xl font-bold mb-3 text-gray-800 dark:text-gray-100">{title}</h3>
+      <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{description}</p>
     </div>
   );
 }

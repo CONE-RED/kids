@@ -4,9 +4,9 @@ import Image from "next/image";
 
 export function Footer(): React.ReactElement {
   return (
-    <footer className="py-6 border-t bg-white/50">
+    <footer className="py-6 border-t dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 transition-colors">
       <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-sm text-gray-500">
+        <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-sm text-gray-500 dark:text-gray-400">
           {/* Cone Red Logo */}
           <a
             href="https://cone.red"

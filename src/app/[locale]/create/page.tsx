@@ -44,12 +44,12 @@ export default function PersonalizationPage(): React.ReactElement {
           <h1 className="text-3xl font-bold mb-2 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
             {t("title")}
           </h1>
-          <p className="text-gray-600">{t("subtitle")}</p>
+          <p className="text-gray-600 dark:text-gray-400">{t("subtitle")}</p>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-xl p-8 space-y-6">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl p-8 space-y-6 border border-transparent dark:border-slate-800">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
               {t("childName")} *
             </label>
             <input
@@ -57,19 +57,19 @@ export default function PersonalizationPage(): React.ReactElement {
               value={childName}
               onChange={(e) => setChildName(e.target.value)}
               placeholder={t("childNamePlaceholder")}
-              className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+              className="w-full px-4 py-3 border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent"
               maxLength={30}
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
               {t("childAge")}
             </label>
             <select
               value={childAge}
               onChange={(e) => setChildAge(Number(e.target.value))}
-              className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+              className="w-full px-4 py-3 border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent"
             >
               {ageOptions.map((age) => (
                 <option key={age} value={age}>
@@ -80,7 +80,7 @@ export default function PersonalizationPage(): React.ReactElement {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
               {t("parentName")}
             </label>
             <input
@@ -88,25 +88,25 @@ export default function PersonalizationPage(): React.ReactElement {
               value={parentName}
               onChange={(e) => setParentName(e.target.value)}
               placeholder={t("parentNamePlaceholder")}
-              className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+              className="w-full px-4 py-3 border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent"
               maxLength={30}
             />
           </div>
 
           {/* Child Appearance - Optional personalization */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
               {t("childAppearance")}
             </label>
             <textarea
               value={childAppearance}
               onChange={(e) => setChildAppearance(e.target.value)}
               placeholder={t("childAppearancePlaceholder")}
-              className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none"
+              className="w-full px-4 py-3 border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none"
               rows={3}
               maxLength={200}
             />
-            <p className="mt-1 text-xs text-gray-500">{t("childAppearanceTip")}</p>
+            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{t("childAppearanceTip")}</p>
           </div>
 
           <button

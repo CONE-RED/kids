@@ -10,7 +10,7 @@ export function Header(): React.ReactElement {
   const t = useTranslations("landing");
 
   return (
-    <header className="border-b bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm sticky top-0 z-50 transition-colors">
+    <header className="border-b dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm sticky top-0 z-50 transition-colors">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <div className="flex items-center gap-4">
           <BurgerMenu />
