@@ -1,0 +1,253 @@
+{
+  "common": {
+    "continue": "Continuer",
+    "back": "Retour",
+    "generate": "Créer l'Histoire",
+    "download": "Télécharger PDF",
+    "loading": "Chargement...",
+    "error": "Une erreur s'est produite",
+    "tryAgain": "Réessayer",
+    "createAnother": "Créer une Autre Histoire",
+    "home": "Accueil"
+  },
+  "landing": {
+    "title": "StoryForge AI",
+    "subtitle": "Créez des histoires magiques et personnalisées pour votre enfant",
+    "description": "Générez des livres pour enfants uniques et illustrés avec des leçons de vie intégrées. Propulsé par l'IA, créé avec amour.",
+    "cta": "Commencer à Créer",
+    "features": {
+      "personalized": {
+        "title": "Personnalisé",
+        "description": "Votre enfant devient le héros de l'histoire"
+      },
+      "illustrated": {
+        "title": "Illustré",
+        "description": "Illustrations de personnages belles et cohérentes"
+      },
+      "educational": {
+        "title": "Éducatif",
+        "description": "Leçons de vie cachées dans des aventures amusantes"
+      }
+    }
+  },
+  "setup": {
+    "title": "Configurez Votre Baguette Magique",
+    "subtitle": "Obtenez votre clé API Gemini gratuite en 2 minutes",
+    "step1": {
+      "title": "Allez sur Google AI Studio",
+      "description": "Cliquez sur le lien pour ouvrir Google AI Studio"
+    },
+    "step2": {
+      "title": "Connectez-vous avec Google",
+      "description": "Utilisez n'importe quel compte Google"
+    },
+    "step3": {
+      "title": "Cliquez sur \"Obtenir la clé API\"",
+      "description": "Trouvez-le dans la barre latérale gauche"
+    },
+    "step4": {
+      "title": "Créer la Clé API",
+      "description": "Cliquez sur le bouton pour créer votre clé"
+    },
+    "step5": {
+      "title": "Copiez Votre Clé",
+      "description": "Elle commence par \"AIza...\""
+    },
+    "inputLabel": "Collez votre clé API ici",
+    "inputPlaceholder": "AIza...",
+    "validateButton": "Valider la Clé",
+    "validating": "Validation...",
+    "connected": "Connecté !",
+    "invalid": "Clé API invalide. Veuillez vérifier et réessayer.",
+    "changeKey": "Changer la Clé",
+    "keyWorking": "Votre Clé Fonctionne !",
+    "keyWorkingDesc": "L'Oracle a parlé — votre connexion magique est établie",
+    "oracleTitle": "L'Oracle Parle",
+    "consultingOracle": "Consultation de l'Oracle...",
+    "newProphecy": "Demander une autre prophétie",
+    "startCreating": "Commencer à Créer des Histoires",
+    "costEstimate": "Coût estimé : ~0,50-0,80€ par histoire",
+    "freeInfo": "Google offre un niveau gratuit pour ~50 histoires par jour",
+    "safetyInfo": "Votre clé reste sur votre appareil. Nous ne la stockons jamais sur nos serveurs."
+  },
+  "create": {
+    "personalization": {
+      "title": "Parlez-Nous de Votre Enfant",
+      "subtitle": "Créez une histoire juste pour lui",
+      "childName": "Prénom de l'Enfant",
+      "childNamePlaceholder": "Entrez le prénom...",
+      "childAge": "Âge de l'Enfant",
+      "parentName": "Votre Prénom (optionnel)",
+      "parentNamePlaceholder": "Pour la page de dédicace",
+      "ageYears": "ans",
+      "childAppearance": "Décrivez Votre Enfant (optionnel)",
+      "childAppearancePlaceholder": "Ex : cheveux bouclés bruns, grands yeux verts, adore porter des t-shirts dinosaures, taches de rousseur sur le nez...",
+      "childAppearanceTip": "Aidez-nous à faire ressembler le personnage à votre enfant !",
+      "adultOption": "21+ (Je suis un grand enfant maintenant)"
+    },
+    "style": {
+      "title": "Choisissez Votre Style Artistique",
+      "subtitle": "Choisissez le look parfait pour votre histoire",
+      "surpriseMe": "Surprenez-moi !",
+      "generating": "Création de magie..."
+    },
+    "topic": {
+      "title": "Choisissez un Sujet",
+      "subtitle": "Choisissez une aventure ou créez la vôtre",
+      "customTopic": "Créer le Mien",
+      "customPlaceholder": "Décrivez votre idée d'histoire..."
+    }
+  },
+  "topics": {
+    "vegetables": {
+      "name": "La Rébellion des Légumes",
+      "description": "Quand les légumes exigent le respect dans la cuisine...",
+      "lesson": "Alimentation saine"
+    },
+    "dragon": {
+      "name": "La Mauvaise Journée de Mon Dragon",
+      "description": "Même les créatures magiques ont des jours difficiles",
+      "lesson": "Gérer ses émotions"
+    },
+    "homework": {
+      "name": "Le Monstre Mangeur de Devoirs",
+      "description": "Une créature qui dévore les devoirs",
+      "lesson": "Responsabilité"
+    },
+    "grandma": {
+      "name": "Les Pouvoirs Magiques de Mamie",
+      "description": "Découvrir la magie des grands-parents",
+      "lesson": "Respecter les aînés"
+    },
+    "gravity": {
+      "name": "Le Jour où la Gravité Fit Grève",
+      "description": "Que se passe-t-il quand les choses arrêtent de tomber ?",
+      "lesson": "Résolution de problèmes"
+    },
+    "robot": {
+      "name": "Premier Jour d'École du Robot",
+      "description": "Un ami mécanique apprend l'amitié",
+      "lesson": "Se faire des amis"
+    },
+    "tooth": {
+      "name": "Le Travail Secret de la Petite Souris",
+      "description": "Que fait-elle de toutes ces dents ?",
+      "lesson": "Bases de l'argent"
+    },
+    "pirates": {
+      "name": "Pirates Qui Ne Savaient Pas Nager",
+      "description": "Des marins avec un problème inhabituel",
+      "lesson": "Affronter ses peurs"
+    },
+    "superhero": {
+      "name": "Le Super-Héros Qui S'Ennuyait",
+      "description": "Quand sauver le monde devient... ennuyeux",
+      "lesson": "Trouver un sens"
+    },
+    "teddy": {
+      "name": "L'Ours en Peluche Voyageur du Temps",
+      "description": "Aventures à travers l'histoire avec un ami tout doux",
+      "lesson": "Apprécier le présent"
+    }
+  },
+  "styles": {
+    "cartoon": {
+      "name": "Cartoon Fantaisiste",
+      "description": "Coloré, ludique et plein de caractère"
+    },
+    "clay": {
+      "name": "Monde en Pâte à Modeler",
+      "description": "Doux, texturé comme des sculptures en pâte"
+    },
+    "watercolor": {
+      "name": "Rêve d'Aquarelle",
+      "description": "Couleurs douces et fluides comme une peinture"
+    },
+    "disney": {
+      "name": "Magie Disney",
+      "description": "Style classique de conte de fées animé"
+    },
+    "pixel": {
+      "name": "Aventure Pixel",
+      "description": "Esthétique rétro de jeux vidéo"
+    },
+    "comic": {
+      "name": "Bande Dessinée",
+      "description": "Lignes audacieuses et action dynamique"
+    },
+    "ghibli": {
+      "name": "Studio Ghibli",
+      "description": "Anime doux avec atmosphère magique"
+    },
+    "minimal": {
+      "name": "Minimaliste",
+      "description": "Illustrations simples, épurées et modernes"
+    }
+  },
+  "loading": {
+    "title": "Création de Votre Histoire",
+    "storyWriting": [
+      "Les gnomes aiguisent leurs plumes...",
+      "Le sorcier des histoires prépare l'imagination...",
+      "Attrape les lapins d'intrigue en fuite...",
+      "Saupoudre de la poussière magique sur les pages...",
+      "Apprend aux mots à danser ensemble..."
+    ],
+    "characterDesign": [
+      "Parle aux lutins de {childName}...",
+      "Mélange les couleurs parfaites...",
+      "Dessine des plans magiques...",
+      "Consulte les fées de l'art..."
+    ],
+    "imageGeneration": [
+      "Page {current} sur {total} : Dragons posant pour des portraits...",
+      "Page {current} sur {total} : Peint avec des pinceaux arc-en-ciel...",
+      "Page {current} sur {total} : Ajoute des étincelles et de la magie..."
+    ],
+    "assembly": [
+      "Relie les pages magiques ensemble...",
+      "Ajoute les touches finales...",
+      "Votre histoire est presque prête !"
+    ]
+  },
+  "viewer": {
+    "theEnd": "Fin",
+    "dedication": "Pour {childName}, avec amour de {parentName}",
+    "dedicationNoParent": "Une histoire spéciale pour {childName}",
+    "pageOf": "Page {current} sur {total}",
+    "downloadPdf": "Télécharger PDF",
+    "downloading": "Préparation du PDF...",
+    "shareStory": "Partager l'Histoire"
+  },
+  "admin": {
+    "title": "Galerie d'Histoires",
+    "totalStories": "Total des Histoires",
+    "filter": "Filtrer",
+    "filterByLanguage": "Par Langue",
+    "filterByDate": "Par Date",
+    "filterByTopic": "Par Sujet",
+    "all": "Tous",
+    "today": "Aujourd'hui",
+    "thisWeek": "Cette Semaine",
+    "thisMonth": "Ce Mois",
+    "sortNewest": "Plus Récents",
+    "sortOldest": "Plus Anciens",
+    "viewStory": "Voir",
+    "noStories": "Aucune histoire trouvée",
+    "stats": {
+      "english": "Anglais",
+      "ukrainian": "Ukrainien",
+      "popularTopic": "Sujet le Plus Populaire"
+    }
+  },
+  "footer": {
+    "credit": "par Dima Levin",
+    "linkedin": "linkedin.com/in/leeevind"
+  },
+  "errors": {
+    "apiKeyRequired": "Veuillez d'abord configurer votre clé API",
+    "generationFailed": "La génération de l'histoire a échoué. Veuillez réessayer.",
+    "networkError": "Erreur réseau. Veuillez vérifier votre connexion.",
+    "invalidInput": "Veuillez vérifier votre saisie et réessayer."
+  }
+}

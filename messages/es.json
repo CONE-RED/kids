@@ -1,0 +1,253 @@
+{
+  "common": {
+    "continue": "Continuar",
+    "back": "Atrás",
+    "generate": "Crear Historia",
+    "download": "Descargar PDF",
+    "loading": "Cargando...",
+    "error": "Algo salió mal",
+    "tryAgain": "Intentar de Nuevo",
+    "createAnother": "Crear Otra Historia",
+    "home": "Inicio"
+  },
+  "landing": {
+    "title": "StoryForge AI",
+    "subtitle": "Crea historias mágicas y personalizadas para tu hijo",
+    "description": "Genera libros infantiles únicos e ilustrados con lecciones de vida. Impulsado por IA, creado con amor.",
+    "cta": "Empezar a Crear",
+    "features": {
+      "personalized": {
+        "title": "Personalizado",
+        "description": "Tu hijo se convierte en el héroe de la historia"
+      },
+      "illustrated": {
+        "title": "Ilustrado",
+        "description": "Arte de personajes hermoso y consistente"
+      },
+      "educational": {
+        "title": "Educativo",
+        "description": "Lecciones de vida envueltas en aventuras divertidas"
+      }
+    }
+  },
+  "setup": {
+    "title": "Configura Tu Varita Mágica",
+    "subtitle": "Obtén tu clave API de Gemini gratis en 2 minutos",
+    "step1": {
+      "title": "Ve a Google AI Studio",
+      "description": "Haz clic en el enlace para abrir Google AI Studio"
+    },
+    "step2": {
+      "title": "Inicia sesión con Google",
+      "description": "Usa cualquier cuenta de Google"
+    },
+    "step3": {
+      "title": "Haz clic en \"Obtener API Key\"",
+      "description": "Encuéntralo en la barra lateral izquierda"
+    },
+    "step4": {
+      "title": "Crear API Key",
+      "description": "Haz clic en el botón para crear tu clave"
+    },
+    "step5": {
+      "title": "Copia Tu Clave",
+      "description": "Comienza con \"AIza...\""
+    },
+    "inputLabel": "Pega tu clave API aquí",
+    "inputPlaceholder": "AIza...",
+    "validateButton": "Validar Clave",
+    "validating": "Validando...",
+    "connected": "¡Conectado!",
+    "invalid": "Clave API inválida. Por favor verifica e intenta de nuevo.",
+    "changeKey": "Cambiar Clave",
+    "keyWorking": "¡Tu Clave Funciona!",
+    "keyWorkingDesc": "El Oráculo ha hablado — tu conexión mágica está establecida",
+    "oracleTitle": "El Oráculo Habla",
+    "consultingOracle": "Consultando al Oráculo...",
+    "newProphecy": "Pedir otra profecía",
+    "startCreating": "Empezar a Crear Historias",
+    "costEstimate": "Costo estimado: ~$0.50-0.80 por historia",
+    "freeInfo": "Google ofrece un nivel gratuito para ~50 historias por día",
+    "safetyInfo": "Tu clave permanece en tu dispositivo. Nunca la almacenamos en nuestros servidores."
+  },
+  "create": {
+    "personalization": {
+      "title": "Cuéntanos Sobre Tu Hijo",
+      "subtitle": "Crea una historia solo para ellos",
+      "childName": "Nombre del Niño",
+      "childNamePlaceholder": "Escribe el nombre...",
+      "childAge": "Edad del Niño",
+      "parentName": "Tu Nombre (opcional)",
+      "parentNamePlaceholder": "Para la página de dedicatoria",
+      "ageYears": "años",
+      "childAppearance": "Describe a Tu Hijo (opcional)",
+      "childAppearancePlaceholder": "Ej: cabello castaño rizado, ojos verdes grandes, le encanta usar camisetas de dinosaurios, pecas en la nariz...",
+      "childAppearanceTip": "¡Ayúdanos a que el personaje se parezca a tu hijo!",
+      "adultOption": "21+ (Ya soy un niño grande)"
+    },
+    "style": {
+      "title": "Elige Tu Estilo de Arte",
+      "subtitle": "Escoge el look perfecto para tu historia",
+      "surpriseMe": "¡Sorpréndeme!",
+      "generating": "Creando magia..."
+    },
+    "topic": {
+      "title": "Elige un Tema",
+      "subtitle": "Escoge una aventura o crea la tuya",
+      "customTopic": "Crear Mi Propia",
+      "customPlaceholder": "Describe tu idea de historia..."
+    }
+  },
+  "topics": {
+    "vegetables": {
+      "name": "La Rebelión de las Verduras",
+      "description": "Cuando las verduras exigen respeto en la cocina...",
+      "lesson": "Alimentación saludable"
+    },
+    "dragon": {
+      "name": "El Mal Día de Mi Dragón Mascota",
+      "description": "Incluso las criaturas mágicas tienen días difíciles",
+      "lesson": "Manejar emociones"
+    },
+    "homework": {
+      "name": "El Monstruo Come-Tareas",
+      "description": "Una criatura que devora las tareas escolares",
+      "lesson": "Responsabilidad"
+    },
+    "grandma": {
+      "name": "Los Poderes Mágicos de la Abuela",
+      "description": "Descubriendo la magia de los abuelos",
+      "lesson": "Respetar a los mayores"
+    },
+    "gravity": {
+      "name": "El Día que la Gravedad Hizo Huelga",
+      "description": "¿Qué pasa cuando las cosas dejan de caer?",
+      "lesson": "Resolución de problemas"
+    },
+    "robot": {
+      "name": "El Primer Día de Robot en la Escuela",
+      "description": "Un amigo mecánico aprende sobre la amistad",
+      "lesson": "Hacer amigos"
+    },
+    "tooth": {
+      "name": "El Trabajo Secreto del Ratoncito Pérez",
+      "description": "¿Qué hace con todos esos dientes?",
+      "lesson": "Conceptos básicos del dinero"
+    },
+    "pirates": {
+      "name": "Piratas que No Sabían Nadar",
+      "description": "Marineros con un problema inusual",
+      "lesson": "Enfrentar miedos"
+    },
+    "superhero": {
+      "name": "El Superhéroe Aburrido",
+      "description": "Cuando salvar el mundo se vuelve... aburrido",
+      "lesson": "Encontrar propósito"
+    },
+    "teddy": {
+      "name": "El Osito de Peluche Viajero del Tiempo",
+      "description": "Aventuras a través de la historia con un amigo peludo",
+      "lesson": "Apreciar el presente"
+    }
+  },
+  "styles": {
+    "cartoon": {
+      "name": "Caricatura Caprichosa",
+      "description": "Brillante, juguetón y lleno de personalidad"
+    },
+    "clay": {
+      "name": "Mundo de Plastilina",
+      "description": "Suave, con textura como esculturas de plastilina"
+    },
+    "watercolor": {
+      "name": "Sueño de Acuarela",
+      "description": "Colores suaves y fluidos como una pintura"
+    },
+    "disney": {
+      "name": "Magia Disney",
+      "description": "Estilo clásico de cuento de hadas animado"
+    },
+    "pixel": {
+      "name": "Aventura Pixel",
+      "description": "Estética retro de videojuegos"
+    },
+    "comic": {
+      "name": "Cómic",
+      "description": "Líneas audaces y acción dinámica"
+    },
+    "ghibli": {
+      "name": "Studio Ghibli",
+      "description": "Anime suave con atmósfera mágica"
+    },
+    "minimal": {
+      "name": "Minimalista",
+      "description": "Ilustraciones simples, limpias y modernas"
+    }
+  },
+  "loading": {
+    "title": "Creando Tu Historia",
+    "storyWriting": [
+      "Los gnomos están afilando sus plumas...",
+      "El mago de historias está preparando imaginación...",
+      "Atrapando conejitos de trama fugitivos...",
+      "Espolvoreando polvo mágico en las páginas...",
+      "Enseñando a las palabras a bailar juntas..."
+    ],
+    "characterDesign": [
+      "Enseñando a los duendes sobre {childName}...",
+      "Mezclando los colores perfectos...",
+      "Dibujando planos mágicos...",
+      "Consultando con las hadas del arte..."
+    ],
+    "imageGeneration": [
+      "Página {current} de {total}: Dragones posando para retratos...",
+      "Página {current} de {total}: Pintando con pinceles arcoíris...",
+      "Página {current} de {total}: Añadiendo destellos y maravillas..."
+    ],
+    "assembly": [
+      "Encuadernando las páginas mágicas...",
+      "Añadiendo los toques finales...",
+      "¡Tu historia está casi lista!"
+    ]
+  },
+  "viewer": {
+    "theEnd": "Fin",
+    "dedication": "Para {childName}, con amor de {parentName}",
+    "dedicationNoParent": "Una historia especial para {childName}",
+    "pageOf": "Página {current} de {total}",
+    "downloadPdf": "Descargar PDF",
+    "downloading": "Preparando PDF...",
+    "shareStory": "Compartir Historia"
+  },
+  "admin": {
+    "title": "Galería de Historias",
+    "totalStories": "Total de Historias",
+    "filter": "Filtrar",
+    "filterByLanguage": "Por Idioma",
+    "filterByDate": "Por Fecha",
+    "filterByTopic": "Por Tema",
+    "all": "Todos",
+    "today": "Hoy",
+    "thisWeek": "Esta Semana",
+    "thisMonth": "Este Mes",
+    "sortNewest": "Más Recientes",
+    "sortOldest": "Más Antiguos",
+    "viewStory": "Ver",
+    "noStories": "No se encontraron historias",
+    "stats": {
+      "english": "Inglés",
+      "ukrainian": "Ucraniano",
+      "popularTopic": "Tema Más Popular"
+    }
+  },
+  "footer": {
+    "credit": "por Dima Levin",
+    "linkedin": "linkedin.com/in/leeevind"
+  },
+  "errors": {
+    "apiKeyRequired": "Por favor configura tu clave API primero",
+    "generationFailed": "La generación de historia falló. Por favor intenta de nuevo.",
+    "networkError": "Error de red. Por favor verifica tu conexión.",
+    "invalidInput": "Por favor verifica tu entrada e intenta de nuevo."
+  }
+}
