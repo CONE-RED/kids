@@ -88,24 +88,25 @@ export default function StoryViewerPage(): React.ReactElement {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-50 dark:from-slate-900 dark:to-slate-800 flex flex-col items-center justify-center py-4 transition-colors">
-      <div className="container mx-auto px-4 flex items-center justify-center gap-2 md:gap-6 lg:gap-8 h-[95vh]">
+    <div className="h-screen bg-gradient-to-br from-amber-50 to-orange-50 dark:from-slate-900 dark:to-slate-800 flex flex-col items-center justify-center p-4 md:p-8 transition-colors overflow-hidden">
+      {/* Main content area - takes available space minus footer */}
+      <div className="flex-1 w-full flex items-center justify-center gap-2 md:gap-6 lg:gap-8 min-h-0">
 
         {/* Back Button (Desktop) */}
         <button
           onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 0))}
           disabled={currentPage === 0}
-          className="hidden md:flex flex-col items-center justify-center w-12 md:w-16 h-full rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-all disabled:opacity-0 text-gray-400 hover:text-purple-600 dark:text-gray-600 dark:hover:text-purple-400"
+          className="hidden md:flex flex-shrink-0 items-center justify-center w-12 md:w-16 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-all disabled:opacity-0 text-gray-400 hover:text-purple-600 dark:text-gray-600 dark:hover:text-purple-400"
           aria-label={tCommon("back")}
         >
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-10 h-10 md:w-16 md:h-16">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-10 h-10 md:w-12 md:h-12">
             <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
           </svg>
         </button>
 
-        {/* Book container - Responsive 2:1 Aspect Ratio that fits */}
+        {/* Book container - 2:1 aspect ratio, height-constrained to fit viewport */}
         <div
-          className="w-full h-auto max-h-full aspect-[2/1] bg-white dark:bg-slate-900 rounded-2xl shadow-2xl overflow-hidden relative border dark:border-slate-800 cursor-default"
+          className="h-full max-h-[calc(100vh-10rem)] aspect-[2/1] bg-white dark:bg-slate-900 rounded-2xl shadow-2xl overflow-hidden relative border dark:border-slate-800 cursor-default"
         >
           {currentPage === 0 ? (
             // Cover page
@@ -114,8 +115,6 @@ export default function StoryViewerPage(): React.ReactElement {
             // Story page
             <StoryPage
               page={story.pages[currentPage - 1]}
-              pageNumber={currentPage}
-              totalPages={story.pages.length}
             />
           ) : (
             // End page
@@ -123,8 +122,30 @@ export default function StoryViewerPage(): React.ReactElement {
           )}
         </div>
 
-        {/* Mobile Navigation & Actions */}
-        <div className="flex items-center justify-between w-full px-4 md:hidden">
+        {/* Next Button + Pagination (Desktop) */}
+        <div className="hidden md:flex flex-shrink-0 flex-col items-center justify-center gap-4">
+          <button
+            onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages - 1))}
+            disabled={currentPage === totalPages - 1}
+            className="flex items-center justify-center w-12 md:w-16 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-all disabled:opacity-0 text-gray-400 hover:text-purple-600 dark:text-gray-600 dark:hover:text-purple-400"
+            aria-label={tCommon("continue")}
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-10 h-10 md:w-12 md:h-12">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+          </button>
+          {currentPage > 0 && currentPage <= story.pages.length && (
+            <span className="text-sm text-gray-500 dark:text-gray-400 font-medium">
+              {currentPage} / {story.pages.length}
+            </span>
+          )}
+        </div>
+      </div>
+
+      {/* Footer with mobile nav and actions */}
+      <div className="flex-shrink-0 w-full flex flex-col items-center gap-3 pt-4">
+        {/* Mobile Navigation */}
+        <div className="flex items-center justify-center gap-6 md:hidden">
           <button
             onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 0))}
             disabled={currentPage === 0}
@@ -144,70 +165,58 @@ export default function StoryViewerPage(): React.ReactElement {
           </button>
         </div>
 
-        {/* Footer Actions */}
-        <div className="flex justify-center gap-4 mt-2">
+        {/* Action Buttons - centered below story container */}
+        <div className="flex justify-center gap-3">
           <button
             onClick={handleDownloadPDF}
             disabled={isDownloading}
-            className="px-4 py-2 md:px-6 md:py-2 text-sm md:text-base bg-white dark:bg-slate-800 border-2 border-purple-600 dark:border-purple-500 text-purple-600 dark:text-purple-400 rounded-xl hover:bg-purple-50 dark:hover:bg-purple-900/20 disabled:opacity-50"
+            className="px-4 py-2 md:px-6 md:py-2 text-sm md:text-base bg-white dark:bg-slate-800 border-2 border-purple-600 dark:border-purple-500 text-purple-600 dark:text-purple-400 rounded-xl hover:bg-purple-50 dark:hover:bg-purple-900/20 disabled:opacity-50 shadow-md"
           >
             {isDownloading ? t("downloading") : tCommon("download")}
           </button>
           <Link
             href="/"
-            className="px-4 py-2 md:px-6 md:py-2 text-sm md:text-base bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-xl hover:opacity-90"
+            className="px-4 py-2 md:px-6 md:py-2 text-sm md:text-base bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-xl hover:opacity-90 shadow-md"
           >
             {tCommon("createAnother")}
           </Link>
         </div>
       </div>
-
-      {/* Next Button (Desktop) */}
-      <button
-        onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages - 1))}
-        disabled={currentPage === totalPages - 1}
-        className="hidden md:flex flex-col items-center justify-center w-12 md:w-16 h-full rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-all disabled:opacity-0 text-gray-400 hover:text-purple-600 dark:text-gray-600 dark:hover:text-purple-400"
-        aria-label={tCommon("continue")}
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-10 h-10 md:w-16 md:h-16">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-        </svg>
-      </button>
-
     </div>
-
   );
 }
 
 function CoverPage({ story }: { story: GetStoryResponse }): React.ReactElement {
   return (
-    <div className="h-full flex flex-col bg-gradient-to-br from-purple-200 via-pink-100 to-amber-100 dark:from-purple-950 dark:via-slate-900 dark:to-slate-800 p-6 md:p-10 transition-colors">
-      {/* Cover image area */}
-      {story.coverImageUrl ? (
-        <div className="flex-1 flex items-center justify-center min-h-0 mb-8">
+    <div className="h-full flex flex-col md:flex-row">
+      {/* Cover image - left side */}
+      <div className="w-full md:w-1/2 h-1/2 md:h-full relative bg-gradient-to-br from-purple-200 via-pink-100 to-amber-100 dark:from-purple-950 dark:via-slate-900 dark:to-slate-800 md:order-1">
+        {story.coverImageUrl ? (
           <img
             src={story.coverImageUrl}
             alt="Cover"
-            className="max-w-full max-h-full object-contain rounded-2xl shadow-2xl"
+            className="w-full h-full object-cover"
           />
-        </div>
-      ) : (
-        <div className="flex-1 flex items-center justify-center min-h-0 mb-8">
-          <div className="text-8xl">📚</div>
-        </div>
-      )}
-      {/* Title and info */}
-      <div className="text-center bg-white/80 dark:bg-slate-900/80 backdrop-blur rounded-xl p-6 md:p-8 shadow-lg border dark:border-slate-800 max-w-2xl mx-auto w-full">
-        <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-purple-800 dark:text-purple-300 font-serif mb-4">
-          {story.title}
-        </h1>
-        <p className="text-xl md:text-2xl text-purple-600 dark:text-purple-400">
-          A story for <span className="font-semibold">{story.childName}</span>, age {story.childAge}
-        </p>
-        {story.parentName && (
-          <p className="text-gray-600 dark:text-gray-400 mt-2 text-lg">With love from {story.parentName}</p>
+        ) : (
+          <div className="w-full h-full flex items-center justify-center">
+            <span className="text-8xl">📚</span>
+          </div>
         )}
-        <p className="mt-6 text-sm text-gray-500 dark:text-gray-500 animate-pulse">Click to start reading →</p>
+      </div>
+
+      {/* Title and info - right side */}
+      <div className="w-full md:w-1/2 h-1/2 md:h-full bg-white dark:bg-slate-900 md:order-2 flex items-center">
+        <div className="w-full p-6 md:p-10">
+          <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-purple-800 dark:text-purple-300 font-serif mb-4">
+            {story.title}
+          </h1>
+          <p className="text-lg md:text-xl text-purple-600 dark:text-purple-400 mb-2">
+            A story for <span className="font-semibold">{story.childName}</span>, age {story.childAge}
+          </p>
+          {story.parentName && (
+            <p className="text-gray-600 dark:text-gray-400 text-base">With love from {story.parentName}</p>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -215,29 +224,17 @@ function CoverPage({ story }: { story: GetStoryResponse }): React.ReactElement {
 
 function StoryPage({
   page,
-  pageNumber,
-  totalPages,
 }: {
   page: { text: string; imageUrl: string };
-  pageNumber: number;
-  totalPages: number;
 }): React.ReactElement {
-  // Determine layout based on page number:
-  // Odd pages: Image Left, Text Right
-  // Even pages: Text Left, Image Right
-  const isImageLeft = pageNumber % 2 !== 0;
-
   return (
     <div className="h-full flex flex-col md:flex-row">
       {/* Image Panel */}
-      <div
-        className={`w-full md:w-1/2 h-1/2 md:h-full relative bg-gray-100 dark:bg-slate-950 ${isImageLeft ? "md:order-1" : "md:order-2"
-          }`}
-      >
+      <div className="w-full md:w-1/2 h-1/2 md:h-full relative bg-gray-100 dark:bg-slate-950 md:order-1">
         {page.imageUrl ? (
           <img
             src={page.imageUrl}
-            alt={`Page ${pageNumber}`}
+            alt="Story illustration"
             className="w-full h-full object-cover"
           />
         ) : (
@@ -248,17 +245,11 @@ function StoryPage({
       </div>
 
       {/* Text Panel */}
-      <div
-        className={`w-full md:w-1/2 h-1/2 md:h-full flex items-center justify-center bg-white dark:bg-slate-900 ${isImageLeft ? "md:order-2" : "md:order-1"
-          }`}
-      >
-        <div className="w-full h-full p-8 md:p-12 overflow-y-auto flex flex-col justify-center">
-          <div className="max-w-prose mx-auto text-center md:text-left py-8 md:py-12">
-            <p className="text-lg md:text-2xl lg:text-3xl leading-relaxed text-gray-800 dark:text-gray-200 font-serif">
+      <div className="w-full md:w-1/2 h-1/2 md:h-full bg-white dark:bg-slate-900 md:order-2 flex items-center">
+        <div className="w-full max-h-full p-6 md:p-10 overflow-y-auto">
+          <div className="max-w-prose mx-auto text-center md:text-left">
+            <p className="text-lg md:text-xl lg:text-2xl leading-relaxed text-gray-800 dark:text-gray-200 font-serif">
               {page.text}
-            </p>
-            <p className="mt-8 text-sm text-gray-400 dark:text-gray-600 font-sans">
-              {pageNumber} / {totalPages}
             </p>
           </div>
         </div>
