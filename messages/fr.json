@@ -249,5 +249,12 @@
     "generationFailed": "La génération de l'histoire a échoué. Veuillez réessayer.",
     "networkError": "Erreur réseau. Veuillez vérifier votre connexion.",
     "invalidInput": "Veuillez vérifier votre saisie et réessayer."
+  },
+  "history": {
+    "title": "Mes Histoires",
+    "noStories": "Aucune histoire générée pour le moment",
+    "clearHistory": "Effacer l'historique",
+    "viewAll": "Tout afficher",
+    "storyFor": "Histoire pour {name}"
   }
 }

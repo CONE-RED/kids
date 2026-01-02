@@ -38,7 +38,7 @@ export async function getUniquenessTagsByTopic(topic: string): Promise<string[]>
 }
 
 export interface StoryFilters {
-  language?: "en" | "uk";
+  language?: "en" | "uk" | "es" | "de" | "fr" | "ru";
   topic?: string;
   dateFrom?: Date;
 }
@@ -69,14 +69,13 @@ export async function getAllStories(filters?: StoryFilters) {
 
 export async function getStats() {
   const total = await db.select({ count: sql<number>`count(*)` }).from(stories);
-  const english = await db
-    .select({ count: sql<number>`count(*)` })
-    .from(stories)
-    .where(eq(stories.language, "en"));
-  const ukrainian = await db
-    .select({ count: sql<number>`count(*)` })
-    .from(stories)
-    .where(eq(stories.language, "uk"));
+  const getLanguageCount = async (lang: string) => {
+    const result = await db
+      .select({ count: sql<number>`count(*)` })
+      .from(stories)
+      .where(eq(stories.language, lang as any));
+    return result[0]?.count ?? 0;
+  };
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -104,8 +103,12 @@ export async function getStats() {
 
   return {
     total: total[0]?.count ?? 0,
-    english: english[0]?.count ?? 0,
-    ukrainian: ukrainian[0]?.count ?? 0,
+    english: await getLanguageCount("en"),
+    ukrainian: await getLanguageCount("uk"),
+    spanish: await getLanguageCount("es"),
+    german: await getLanguageCount("de"),
+    french: await getLanguageCount("fr"),
+    russian: await getLanguageCount("ru"),
     today: todayCount[0]?.count ?? 0,
     thisWeek: weekCount[0]?.count ?? 0,
     topTopics,

@@ -21,7 +21,7 @@ const schema = z.object({
   childAppearance: z.string().max(200).optional(),
   topic: z.string().min(1),
   artStyle: z.string().min(1),
-  locale: z.enum(["en", "uk"]),
+  locale: z.enum(["en", "uk", "es", "de", "fr", "ru"]),
   apiKey: z.string().min(1),
 });
 

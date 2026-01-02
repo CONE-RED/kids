@@ -3,6 +3,10 @@ export interface Topic {
   lesson: {
     en: string;
     uk: string;
+    es?: string;
+    de?: string;
+    fr?: string;
+    ru?: string;
   };
 }
 
@@ -49,7 +53,7 @@ export const STORY_TOPICS: Topic[] = [
   },
 ];
 
-export function getTopicLesson(topicId: string, locale: "en" | "uk"): string {
+export function getTopicLesson(topicId: string, locale: string): string {
   const topic = STORY_TOPICS.find((t) => t.id === topicId);
-  return topic?.lesson[locale] ?? "";
+  return (topic?.lesson as any)?.[locale] ?? "";
 }

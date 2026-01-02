@@ -249,5 +249,12 @@
     "generationFailed": "Geschichte-Erstellung fehlgeschlagen. Bitte erneut versuchen.",
     "networkError": "Netzwerkfehler. Bitte überprüfe deine Verbindung.",
     "invalidInput": "Bitte überprüfe deine Eingabe und versuche es erneut."
+  },
+  "history": {
+    "title": "Meine Geschichten",
+    "noStories": "Noch keine Geschichten generiert",
+    "clearHistory": "Verlauf löschen",
+    "viewAll": "Alle ansehen",
+    "storyFor": "Geschichte für {name}"
   }
 }

@@ -35,8 +35,8 @@ export default function StyleSelectionPage(): React.ReactElement {
               key={style.id}
               onClick={() => setArtStyle(style.id)}
               className={`relative p-4 rounded-2xl border-2 transition-all ${artStyle === style.id
-                  ? "border-purple-500 bg-purple-50 dark:bg-purple-900/20 shadow-lg"
-                  : "border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-purple-300 dark:hover:border-purple-800"
+                ? "border-purple-500 bg-purple-50 dark:bg-purple-900/20 shadow-lg"
+                : "border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-purple-300 dark:hover:border-purple-800"
                 }`}
             >
               <div className="aspect-square bg-gradient-to-br from-purple-100 to-pink-100 dark:from-purple-900/40 dark:to-pink-900/40 rounded-xl mb-3 flex items-center justify-center text-4xl">
@@ -57,17 +57,29 @@ export default function StyleSelectionPage(): React.ReactElement {
           ))}
         </div>
 
-        <div className="flex gap-4 justify-center">
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <button
             onClick={() => router.push("/create")}
-            className="px-6 py-3 border border-gray-300 dark:border-slate-700 text-gray-700 dark:text-gray-300 font-semibold rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800 transition-all"
+            className="order-2 sm:order-1 px-6 py-3 border border-gray-300 dark:border-slate-700 text-gray-700 dark:text-gray-300 font-semibold rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800 transition-all"
           >
             ← {tCommon("back")}
           </button>
+
+          <button
+            onClick={() => {
+              const randomStyle = ART_STYLES[Math.floor(Math.random() * ART_STYLES.length)];
+              setArtStyle(randomStyle.id);
+              router.push("/create/topic");
+            }}
+            className="order-1 sm:order-2 px-8 py-3 bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 font-semibold rounded-xl border border-purple-200 dark:border-purple-800 hover:bg-purple-200 dark:hover:bg-purple-900/50 transition-all shadow-sm"
+          >
+            ✨ {t("surpriseMe")}
+          </button>
+
           <button
             onClick={handleContinue}
             disabled={!artStyle}
-            className="px-8 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold rounded-xl disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-lg transition-all"
+            className="order-1 sm:order-3 px-8 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold rounded-xl disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-lg transition-all"
           >
             {tCommon("continue")} →
           </button>

@@ -249,5 +249,12 @@
     "generationFailed": "La generación de historia falló. Por favor intenta de nuevo.",
     "networkError": "Error de red. Por favor verifica tu conexión.",
     "invalidInput": "Por favor verifica tu entrada e intenta de nuevo."
+  },
+  "history": {
+    "title": "Mis Historias",
+    "noStories": "Aún no se han generado historias",
+    "clearHistory": "Borrar Historial",
+    "viewAll": "Ver Todo",
+    "storyFor": "Historia para {name}"
   }
 }

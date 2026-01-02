@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { useSettingsStore } from "@/lib/store/settings-store";
 
 export default function SetupPage(): React.ReactElement {
   const t = useTranslations("setup");
+  const locale = useLocale();
   const router = useRouter();
   const { apiKey, isKeyValidated, setApiKey, setKeyValidated, clearApiKey } =
     useSettingsStore();
@@ -14,9 +15,10 @@ export default function SetupPage(): React.ReactElement {
   const [inputKey, setInputKey] = useState(apiKey ?? "");
   const [isValidating, setIsValidating] = useState(false);
   const [error, setError] = useState("");
+  const [prophecy, setProphecy] = useState("");
   const [lastValidationTime, setLastValidationTime] = useState(0);
 
-  const handleValidate = async (): Promise<void> => {
+  const handleValidate = async (requestProphecy = true): Promise<void> => {
     // Prevent rapid re-validation (minimum 3 seconds between attempts)
     const now = Date.now();
     if (now - lastValidationTime < 3000) {
@@ -37,7 +39,11 @@ export default function SetupPage(): React.ReactElement {
       const response = await fetch("/api/validate-key", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ apiKey: inputKey }),
+        body: JSON.stringify({
+          apiKey: inputKey,
+          getProphecy: requestProphecy,
+          locale
+        }),
       });
 
       const data = await response.json();
@@ -45,7 +51,9 @@ export default function SetupPage(): React.ReactElement {
       if (data.valid) {
         setApiKey(inputKey);
         setKeyValidated(true);
-        router.push("/create");
+        if (data.prophecy) {
+          setProphecy(data.prophecy);
+        }
       } else {
         // Show specific error messages based on error type
         if (data.error === "quota_exceeded") {
@@ -66,26 +74,57 @@ export default function SetupPage(): React.ReactElement {
   const handleChangeKey = (): void => {
     clearApiKey();
     setInputKey("");
+    setProphecy("");
   };
 
   if (isKeyValidated && apiKey) {
     return (
       <div className="container mx-auto px-4 py-16">
-        <div className="max-w-md mx-auto text-center">
-          <div className="text-6xl mb-6">✅</div>
-          <h1 className="text-2xl font-bold mb-4 text-green-600">{t("connected")}</h1>
-          <button
-            onClick={() => router.push("/create")}
-            className="w-full py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold rounded-xl mb-4"
-          >
-            {t("connected")} - Continue
-          </button>
-          <button
-            onClick={handleChangeKey}
-            className="text-gray-500 hover:text-gray-700 underline"
-          >
-            {t("changeKey")}
-          </button>
+        <div className="max-w-2xl mx-auto">
+          {/* Oracle Card */}
+          <div className="bg-gradient-to-br from-indigo-900 via-purple-900 to-fuchsia-900 rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden mb-8 text-white border border-white/10">
+            {/* Decorative elements */}
+            <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32 blur-3xl"></div>
+            <div className="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/10 rounded-full -ml-32 -mb-32 blur-3xl"></div>
+
+            <div className="relative z-10 text-center">
+              <div className="text-6xl mb-6 animate-pulse">✨</div>
+              <h2 className="text-3xl md:text-4xl font-bold mb-6 font-serif">
+                {t("oracleTitle")}
+              </h2>
+
+              <div className="bg-black/20 backdrop-blur-sm rounded-2xl p-6 md:p-8 mb-8 border border-white/5">
+                <p className="text-xl md:text-2xl italic font-serif leading-relaxed">
+                  {isValidating ? t("consultingOracle") : (prophecy || "Searching the stars for your destiny...")}
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <button
+                  onClick={() => router.push("/create")}
+                  className="px-8 py-4 bg-white text-purple-900 font-bold rounded-xl hover:bg-purple-50 transition-all shadow-lg hover:scale-105"
+                >
+                  {t("startCreating")} →
+                </button>
+                <button
+                  onClick={() => handleValidate(true)}
+                  disabled={isValidating}
+                  className="px-8 py-4 bg-purple-500/30 text-white font-semibold rounded-xl border border-white/10 hover:bg-purple-500/40 transition-all disabled:opacity-50"
+                >
+                  {t("newProphecy")}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="text-center">
+            <button
+              onClick={handleChangeKey}
+              className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 underline text-sm"
+            >
+              {t("changeKey")}
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -136,7 +175,7 @@ export default function SetupPage(): React.ReactElement {
           {error && <p className="text-red-500 text-sm mb-4">{error}</p>}
 
           <button
-            onClick={handleValidate}
+            onClick={() => handleValidate(true)}
             disabled={isValidating || !inputKey}
             className="w-full py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold rounded-xl disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-lg transition-all"
           >

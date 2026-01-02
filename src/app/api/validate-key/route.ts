@@ -1,10 +1,27 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createGeminiClient } from "@/lib/gemini/client";
+import { generateText } from "@/lib/gemini/generate-text";
 
 const schema = z.object({
   apiKey: z.string().startsWith("AIza"),
+  getProphecy: z.boolean().optional(),
+  locale: z.string().optional(),
 });
+
+const PROPHECY_PROMPT = `You are a mystical oracle who blends Greek mythology with Nordic sagas.
+The user is a legendary hero seeking their destiny.
+Generate ONE short prophecy (1-2 sentences max) that is:
+- Dramatic and epic, mixing Greek and Norse mythological style
+- Positive and empowering
+- Fun and slightly humorous
+- About their heroic future
+
+Examples of tone:
+- "The Norns have woven your thread with golden fleece — great feasts and WiFi await you, chosen one!"
+- "By Thor's hammer and Zeus's lightning, your code shall compile on the first try this week!"
+
+Now generate a unique prophecy:`;
 
 export async function POST(request: Request): Promise<NextResponse> {
   try {
@@ -18,13 +35,42 @@ export async function POST(request: Request): Promise<NextResponse> {
       );
     }
 
-    const { apiKey } = result.data;
+    const { apiKey, getProphecy } = result.data;
 
     try {
       const client = createGeminiClient(apiKey);
-      // Use models.list() to validate API key - this doesn't consume tokens/quota
+
+      // Step 1: Lightweight validation (doesn't consume tokens)
       await client.models.list();
-      return NextResponse.json({ valid: true });
+
+      let prophecy = "";
+      if (getProphecy) {
+        // Step 2: Generate fun prophecy if requested
+        try {
+          const locale = result.data.locale || "en";
+          const languageNameMap: Record<string, string> = {
+            en: "English",
+            uk: "Ukrainian",
+            es: "Spanish",
+            de: "German",
+            fr: "French",
+            ru: "Russian",
+          };
+          const languageName = languageNameMap[locale] || "English";
+          const prompt = PROPHECY_PROMPT + `\n\nIMPORTANT: Write the prophecy in ${languageName}.`;
+
+          prophecy = await generateText(client, prompt);
+          prophecy = prophecy.trim().replace(/^["']|["']$/g, '');
+        } catch (err) {
+          console.warn("Prophecy generation failed, but key is valid", err);
+          prophecy = "The Oracle is momentarily silent, but your path is clear!";
+        }
+      }
+
+      return NextResponse.json({
+        valid: true,
+        prophecy
+      });
     } catch (error) {
       console.error("API key validation failed:", error);
 
